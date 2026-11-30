@@ -1,0 +1,295 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>RIZO API STORE — Free APIs for everyone</title>
+<meta name="description" content="Browse every free API from the public-apis list, filter no-key APIs, and try 30 of them live.">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>⚡</text></svg>">
+<style>
+:root{--bg:#070b14;--card:#0f1626;--line:#1f2a44;--tx:#e6ecff;--mut:#8b97b8;--a:#22d3ee;--b:#a855f7;--ok:#34d399;--warn:#fbbf24}
+*{box-sizing:border-box}html{scroll-behavior:smooth}
+body{margin:0;background:var(--bg);color:var(--tx);font:15px/1.5 system-ui,-apple-system,Segoe UI,Roboto,sans-serif;min-height:100vh}
+body:before{content:"";position:fixed;inset:0;z-index:-1;background:radial-gradient(600px 400px at 15% 0,#22d3ee22,transparent),radial-gradient(700px 500px at 90% 10%,#a855f72a,transparent);animation:fl 12s ease-in-out infinite alternate}
+@keyframes fl{to{transform:translateY(30px) scale(1.05)}}
+a{color:var(--a);text-decoration:none}
+header{position:sticky;top:0;z-index:5;backdrop-filter:blur(14px);background:#070b14cc;border-bottom:1px solid var(--line);display:flex;align-items:center;gap:14px;padding:10px 18px;flex-wrap:wrap}
+.logo{font-weight:900;font-size:19px;letter-spacing:.5px;background:linear-gradient(90deg,var(--a),var(--b));-webkit-background-clip:text;background-clip:text;color:transparent}
+.sp{flex:1}.btn{border:1px solid var(--line);background:var(--card);color:var(--tx);padding:7px 13px;border-radius:10px;cursor:pointer;font:inherit;font-size:13px;display:inline-flex;gap:6px;align-items:center}
+.btn:hover{border-color:var(--a)}.pri{background:linear-gradient(90deg,var(--a),var(--b));border:0;color:#04101a;font-weight:700}
+.hero{text-align:center;padding:54px 18px 24px;max-width:900px;margin:auto}
+.hero h1{font-size:clamp(30px,6vw,56px);margin:0 0 10px;line-height:1.1;background:linear-gradient(90deg,var(--a),var(--b),#f472b6);-webkit-background-clip:text;background-clip:text;color:transparent}
+.hero p{color:var(--mut);margin:0 auto 22px;max-width:620px}
+.stats{display:flex;gap:12px;justify-content:center;flex-wrap:wrap;margin:22px 0}
+.st{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:12px 22px;min-width:130px}
+.st b{display:block;font-size:26px;color:var(--a)}.st span{color:var(--mut);font-size:12px}
+.bar{max-width:1200px;margin:0 auto;padding:0 18px}
+#q{width:100%;padding:15px 18px;border-radius:14px;border:1px solid var(--line);background:var(--card);color:var(--tx);font:inherit;font-size:16px;outline:0}
+#q:focus{border-color:var(--a);box-shadow:0 0 0 3px #22d3ee22}
+.row{display:flex;gap:10px;flex-wrap:wrap;align-items:center;margin:14px 0}
+select{background:var(--card);color:var(--tx);border:1px solid var(--line);border-radius:10px;padding:8px 10px;font:inherit;font-size:13px;max-width:100%}
+.chip{cursor:pointer;border:1px solid var(--line);background:var(--card);border-radius:99px;padding:6px 13px;font-size:13px;user-select:none}
+.chip.on{background:#22d3ee22;border-color:var(--a);color:var(--a)}
+.tabs{display:flex;gap:8px;margin:6px 0}.tab{padding:9px 16px;border-radius:10px;cursor:pointer;border:1px solid var(--line);background:var(--card);font-weight:600}
+.tab.on{background:linear-gradient(90deg,var(--a),var(--b));color:#04101a;border:0}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(290px,1fr));gap:14px;padding-bottom:20px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:16px;display:flex;flex-direction:column;gap:9px;transition:.2s}
+.card:hover{transform:translateY(-3px);border-color:var(--b);box-shadow:0 10px 30px #a855f71f}
+.card h3{margin:0;font-size:16px;display:flex;justify-content:space-between;gap:8px}
+.card p{margin:0;color:var(--mut);font-size:13.5px;flex:1}
+.tags{display:flex;gap:6px;flex-wrap:wrap}.tg{font-size:11px;padding:2px 8px;border-radius:99px;border:1px solid var(--line);color:var(--mut)}
+.tg.ok{color:var(--ok);border-color:#34d39955}.tg.key{color:var(--warn);border-color:#fbbf2455}.tg.cat{color:var(--a)}
+.star{cursor:pointer;opacity:.5;font-size:17px}.star.on{opacity:1}
+.acts{display:flex;gap:8px}.acts .btn{flex:1;justify-content:center}
+.cat{cursor:pointer;text-align:center;align-items:center}.cat h3{justify-content:center}.cat .ico{font-size:36px}.err{color:#f87171;font-size:13px;min-height:18px}
+.empty{text-align:center;color:var(--mut);padding:50px}
+dialog{background:var(--card);color:var(--tx);border:1px solid var(--b);border-radius:18px;width:min(760px,94vw);max-height:90vh;padding:20px;overflow:auto}
+dialog::backdrop{background:#000a;backdrop-filter:blur(4px)}
+.f{display:grid;gap:4px;margin:8px 0}.f label{font-size:12px;color:var(--mut)}
+.f input{padding:10px;border-radius:10px;border:1px solid var(--line);background:#0a1120;color:var(--tx);font:inherit}
+pre{background:#050810;border:1px solid var(--line);border-radius:12px;padding:12px;overflow:auto;max-height:300px;font-size:12.5px;white-space:pre-wrap;word-break:break-word}
+.res img{max-width:100%;border-radius:12px;margin-bottom:8px}
+#toast{position:fixed;bottom:22px;left:50%;transform:translateX(-50%) translateY(80px);background:var(--ok);color:#04101a;padding:9px 18px;border-radius:99px;font-weight:700;transition:.3s;z-index:20}
+#toast.s{transform:translateX(-50%)}
+footer{text-align:center;color:var(--mut);font-size:13px;padding:30px 18px}
+.note{background:#fbbf2418;border:1px solid #fbbf2455;color:var(--warn);padding:8px 14px;border-radius:12px;font-size:13px;margin:8px 0}
+</style>
+<meta name="theme-color" content="#070b14">
+<meta property="og:title" content="RIZO API STORE — Free APIs for everyone">
+<meta property="og:description" content="Every free API from public-apis, organised by category, with 30 you can try live.">
+<style id="modern">
+body{background:var(--bg) linear-gradient(#ffffff07 1px,transparent 1px) 0 0/46px 46px,var(--bg) linear-gradient(90deg,#ffffff07 1px,transparent 1px) 0 0/46px 46px;font-family:Inter,ui-sans-serif,system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;-webkit-font-smoothing:antialiased}
+header{background:#070b14b3;backdrop-filter:blur(18px) saturate(1.4);border-bottom:1px solid #ffffff14}
+.logo{font-size:20px;letter-spacing:.3px}
+.btn{background:#ffffff0d;border:1px solid #ffffff1f;backdrop-filter:blur(8px);transition:transform .15s,border-color .2s,box-shadow .2s}
+.btn:hover{transform:translateY(-1px);border-color:var(--a);box-shadow:0 6px 20px #22d3ee22}
+.pri{box-shadow:0 8px 24px #a855f755}.pri:hover{filter:brightness(1.1);box-shadow:0 10px 30px #a855f777}
+.cwa{background:#25d366;color:#04140a;border:0;font-weight:700}.ctg{background:#2aabee;color:#04141f;border:0;font-weight:700}
+.pill{display:inline-block;padding:6px 14px;border-radius:99px;font-size:13px;margin-bottom:16px;background:#22d3ee14;border:1px solid #22d3ee44;color:var(--a)}
+.hero{padding-top:64px}.hero h1{font-size:clamp(34px,7vw,66px);letter-spacing:-1.5px}
+.cta{display:flex;gap:12px;justify-content:center;flex-wrap:wrap;margin:6px 0 4px}.cta .btn{padding:12px 20px;font-size:15px;border-radius:14px}
+.st{background:linear-gradient(180deg,#ffffff0d,#ffffff05);border:1px solid #ffffff14;backdrop-filter:blur(10px);border-radius:18px}
+.st b{background:linear-gradient(90deg,var(--a),var(--b));-webkit-background-clip:text;background-clip:text;color:transparent;font-size:30px}
+#q{padding:17px 18px 17px 50px;border-radius:16px;font-size:16px;background:#0f1626 url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='20' height='20' fill='none' stroke='%238b97b8' stroke-width='2' viewBox='0 0 24 24'%3E%3Ccircle cx='11' cy='11' r='7'/%3E%3Cpath d='m21 21-4.3-4.3'/%3E%3C/svg%3E") no-repeat 18px center}
+.tabs{background:#ffffff0a;padding:5px;border-radius:14px;border:1px solid #ffffff14;flex-wrap:wrap}
+.tab{border:0;background:transparent;color:var(--mut);padding:9px 15px;transition:.2s}.tab:hover{color:var(--tx)}
+.tab.on{color:#04101a;box-shadow:0 4px 18px #22d3ee44}
+.chip{background:#ffffff0a;transition:.2s}.chip:hover{border-color:var(--a)}
+.card{background:linear-gradient(180deg,#131c32,#0c1322);border:1px solid #ffffff12;border-radius:18px;animation:up .45s both}
+.card:hover{border-color:#22d3ee66;box-shadow:0 0 0 1px #22d3ee33,0 18px 50px #22d3ee1c,0 10px 40px #a855f71c}
+.cat:hover .ico{transform:scale(1.18) rotate(-4deg)}.cat .ico{transition:.25s}
+@keyframes up{from{opacity:0;transform:translateY(16px)}to{opacity:1;transform:none}}
+dialog{background:#0f1626f2;backdrop-filter:blur(20px);border:1px solid #a855f788;border-radius:22px;animation:up .25s both}
+.fab{position:fixed;right:18px;bottom:20px;display:flex;flex-direction:column;gap:12px;z-index:15}
+.fab a{width:54px;height:54px;border-radius:50%;display:grid;place-items:center;font-size:24px;box-shadow:0 8px 28px #0008;transition:transform .2s}
+.fab a:hover{transform:scale(1.12)}.fab .cwa{animation:pulse 2.4s infinite}
+@keyframes pulse{0%{box-shadow:0 0 0 0 #25d36688}70%{box-shadow:0 0 0 16px #25d36600}100%{box-shadow:0 0 0 0 #25d36600}}
+footer{border-top:1px solid #ffffff12;margin-top:20px;padding:34px 18px 90px}
+.fc{display:flex;gap:12px;justify-content:center;flex-wrap:wrap;margin-bottom:14px}
+@media(max-width:640px){header .logo{font-size:17px}.hero{padding-top:38px}.grid{grid-template-columns:1fr}}
+@media(prefers-reduced-motion:reduce){*,*:before{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+<header>
+  <span class="logo">⚡ RIZO API STORE</span><span class="sp"></span>
+  <button class="btn pri" id="auth" hidden>🔐 Login</button><a class="btn cwa" data-k="whatsapp" hidden>📢 WhatsApp Channel</a><a class="btn ctg" data-k="telegram" hidden>✈️ @rizohacker33</a><a class="btn" data-k="github" hidden>🐙 GitHub</a>
+</header>
+
+<section class="hero">
+  <div class="pill">🚀 100% free · Login once, use everything</div>
+  <h1>Every free API.<br>One store.</h1>
+  <p>Search the entire public-apis collection, filter by <b>no-key</b> APIs, and run 30 of them live right here — no signup, no payment.</p>
+  <div class="cta"><a class="btn cwa" data-k="whatsapp" hidden>📢 Join WhatsApp Channel</a><a class="btn ctg" data-k="telegram" hidden>✈️ Chat on Telegram</a></div>
+  <div class="stats">
+    <div class="st"><b id="s1">0</b><span>APIs listed</span></div>
+    <div class="st"><b id="s2">0</b><span>No key needed</span></div>
+    <div class="st"><b id="s3">0</b><span>Categories</span></div>
+    <div class="st"><b id="s4">30</b><span>Try live</span></div>
+  </div>
+</section>
+
+<div class="bar">
+  <input id="q" placeholder="Search APIs…  (press / to focus)" autocomplete="off">
+  <div class="row">
+    <div class="tabs">
+      <div class="tab on" data-t="instant">⚡ Try Live</div>
+      <div class="tab" data-t="cats">🗂️ Categories</div>
+      <div class="tab" data-t="all">📚 All APIs</div>
+      <div class="tab" data-t="fav">⭐ Saved</div>
+    </div>
+    <select id="cat"><option value="">All categories</option></select>
+    <span class="chip" id="fk">🔓 No key only</span>
+    <span class="chip" id="fh">🔒 HTTPS</span>
+    <span class="chip" id="fc">🌐 CORS</span>
+    <span class="sp"></span><span id="cnt" style="color:var(--mut);font-size:13px"></span>
+  </div>
+  <div id="note"></div>
+  <div class="grid" id="grid"></div>
+  <div style="text-align:center"><button class="btn" id="more" hidden>Load more</button></div>
+</div>
+
+<div class="fab"><a class="cwa" data-k="whatsapp" title="WhatsApp Channel" hidden>📢</a><a class="ctg" data-k="telegram" title="Telegram @rizohacker33" hidden>✈️</a></div>
+<footer><div class="fc"><a class="btn cwa" data-k="whatsapp" hidden>📢 WhatsApp Channel</a><a class="btn ctg" data-k="telegram" hidden>✈️ @rizohacker33</a></div>Built by <b>RIZO X NB TECH</b> · Data from <a href="https://github.com/public-apis/public-apis" target="_blank" rel="noopener">public-apis</a> (MIT). Check each API's own terms before heavy use.</footer>
+
+<dialog id="m"></dialog>
+<div id="toast"></div>
+
+<script>
+// ===== EDIT THESE: leave empty to hide a button =====
+const CFG={whatsapp:"https://whatsapp.com/channel/0029Vb9WwdI545urbDDapw3z",telegram:"https://t.me/rizohacker33",github:""};
+const GATE_TRY=true; // true = users must log in to use "Try live" (needs server.js)
+
+const $=s=>document.querySelector(s), esc=s=>String(s).replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
+const ls={get(k,d){try{return JSON.parse(localStorage.getItem(k))??d}catch{return d}},set(k,v){try{localStorage.setItem(k,JSON.stringify(v))}catch{}}};
+document.querySelectorAll("[data-k]").forEach(a=>{const u=CFG[a.dataset.k];if(u){a.href=u;a.target="_blank";a.rel="noopener";a.hidden=false}})
+
+// ---- Live-try catalog: [name, category, desc, url, params[[key,label,default]], imageJsonPath, headers, isImageUrl]
+const I=(n,c,d,u,p=[],img="",h=0,direct=0)=>({n,c,d,u,p,img,h,direct,a:"No",https:true,cors:"Yes",live:1});
+const INSTANT=[
+I("Dog Photos","Animals","Random dog image","https://dog.ceo/api/breeds/image/random",[],"message"),
+I("Cat Facts","Animals","Random cat fact","https://catfact.ninja/fact"),
+I("Random Fox","Animals","Random fox photo","https://randomfox.ca/floof/",[],"image"),
+I("Weather","Weather","Current weather by coordinates (Open-Meteo)","https://api.open-meteo.com/v1/forecast?latitude={lat}&longitude={lon}&current=temperature_2m,wind_speed_10m,relative_humidity_2m",[["lat","Latitude","24.86"],["lon","Longitude","67.01"]]),
+I("Country Info","Geocoding","Facts + flag for any country","https://restcountries.com/v3.1/name/{name}?fields=name,capital,population,region,flags,currencies",[["name","Country","pakistan"]],"0.flags.png"),
+I("Dictionary","Books","English word meanings","https://api.dictionaryapi.dev/api/v2/entries/en/{word}",[["word","Word","hello"]]),
+I("GitHub User","Development","Public GitHub profile","https://api.github.com/users/{user}",[["user","Username","octocat"]],"avatar_url"),
+I("IP Lookup","Geocoding","Geolocation of an IP address","https://ipwho.is/{ip}",[["ip","IP address","8.8.8.8"]]),
+I("Age Guess","Open Data","Predict age from a first name","https://api.agify.io/?name={name}",[["name","First name","rizwan"]]),
+I("Crypto Price","Cryptocurrency","Coin price in USD & PKR (CoinGecko)","https://api.coingecko.com/api/v3/simple/price?ids={id}&vs_currencies=usd,pkr&include_24hr_change=true",[["id","CoinGecko id","bitcoin"]]),
+I("Currency Rates","Currency Exchange","Latest rates for any base currency","https://open.er-api.com/v6/latest/{base}",[["base","Base currency","USD"]]),
+I("Jokes","Entertainment","Clean random joke","https://v2.jokeapi.dev/joke/Any?safe-mode"),
+I("Dad Joke","Entertainment","Random dad joke","https://icanhazdadjoke.com/",[],"",{Accept:"application/json"}),
+I("Chuck Norris","Entertainment","Chuck Norris facts","https://api.chucknorris.io/jokes/random",[],"icon_url"),
+I("Advice Slip","Personality","Random advice","https://api.adviceslip.com/advice"),
+I("Useless Facts","Entertainment","Random useless fact","https://uselessfacts.jsph.pl/api/v2/facts/random?language=en"),
+I("Trivia","Games","Trivia questions (Open Trivia DB)","https://opentdb.com/api.php?amount={n}&type=multiple",[["n","How many","3"]]),
+I("Pokémon","Games","Pokémon stats + sprite","https://pokeapi.co/api/v2/pokemon/{name}",[["name","Name or number","pikachu"]],"sprites.front_default"),
+I("Anime","Anime","Search anime (Jikan / MyAnimeList)","https://api.jikan.moe/v4/anime?q={q}&limit=3&sfw=true",[["q","Title","naruto"]],"data.0.images.jpg.image_url"),
+I("Recipes","Food","Recipes from TheMealDB","https://www.themealdb.com/api/json/v1/1/search.php?s={q}",[["q","Dish","biryani"]],"meals.0.strMealThumb"),
+I("ISS Location","Science","Live position of the space station","https://api.wheretheiss.at/v1/satellites/25544"),
+I("Prayer Times","Open Data","Namaz times by city (Aladhan)","https://api.aladhan.com/v1/timingsByCity?city={city}&country={country}&method=1",[["city","City","Karachi"],["country","Country","Pakistan"]]),
+I("Quran Ayah","Books","Ayah in Arabic + English","https://api.alquran.cloud/v1/ayah/{ref}/editions/quran-uthmani,en.asad",[["ref","Surah:Ayah","2:255"]]),
+I("Translate","Text Analysis","Translate text (MyMemory)","https://api.mymemory.translated.net/get?q={q}&langpair={pair}",[["q","Text","good morning"],["pair","Language pair","en|ur"]]),
+I("Wikipedia","Books","Wikipedia page summary","https://en.wikipedia.org/api/rest_v1/page/summary/{title}",[["title","Title","Pakistan"]],"thumbnail.source"),
+I("QR Code","Development","Make a QR code image","https://api.qrserver.com/v1/create-qr-code/?size=300x300&data={text}",[["text","Text or link","https://example.com"]],"",0,1),
+I("Random User","Test Data","Fake user profiles for testing","https://randomuser.me/api/",[],"results.0.picture.large"),
+I("Public Holidays","Calendar","Holidays by year + country code","https://date.nager.at/api/v3/PublicHolidays/{year}/{cc}",[["year","Year","2026"],["cc","Country code","PK"]]),
+I("Kanye Quotes","Entertainment","Random Kanye quote","https://api.kanye.rest/"),
+I("Fake Posts","Test Data","JSONPlaceholder fake REST data","https://jsonplaceholder.typicode.com/posts/{id}",[["id","Post id","1"]])
+];
+
+// ---- README parser (public-apis tables: | [Name](url) | desc | Auth | HTTPS | CORS |)
+/*P*/function parse(md){const out=[];let cat="";for(const l of md.split("\n")){let m=l.match(/^###\s+(.+)/);if(m){cat=m[1].trim();continue}
+m=l.match(/^\|\s*\[([^\]]+)\]\(([^)\s]+)\)\s*\|(.*)$/);if(!m||!cat)continue;
+const c=m[3].split("|").map(s=>s.replace(/`/g,"").trim());
+out.push({n:m[1],u:m[2],d:c[0]||"",a:c[1]||"No",https:/yes/i.test(c[2]||""),cors:c[3]||"Unknown",c:cat})}return out}/*E*/
+
+let ALL=[],tab="instant",page=1,fav=new Set(ls.get("rzf",[])),F={k:0,h:0,c:0};
+const PER=60;
+
+async function loadCatalog(){
+  const c=ls.get("rzc",null);if(c&&Date.now()-c.t<864e5)return c.d;
+  const r=await fetch("https://raw.githubusercontent.com/public-apis/public-apis/master/README.md");
+  if(!r.ok)throw 0;const d=parse(await r.text());if(d.length<100)throw 0;
+  ls.set("rzc",{t:Date.now(),d});return d}
+
+function pool(){
+  let L=tab==="instant"?INSTANT:tab==="fav"?[...new Map([...INSTANT,...ALL].map(a=>[a.n,a])).values()].filter(a=>fav.has(a.n)):ALL;
+  const q=$("#q").value.trim().toLowerCase(),cat=$("#cat").value;
+  return L.filter(a=>(!q||(a.n+" "+a.d+" "+a.c).toLowerCase().includes(q))&&(!cat||a.c===cat)&&(!F.k||/^no$/i.test(a.a))&&(!F.h||a.https)&&(!F.c||/^yes$/i.test(a.cors)))}
+
+function render(reset=true){
+  if(tab==="cats")return renderCats();
+  if(reset)page=1;const L=pool(),shown=L.slice(0,page*PER);
+  $("#cnt").textContent=L.length+" APIs";
+  $("#grid").innerHTML=shown.length?shown.map(card).join(""):'<div class="empty" style="grid-column:1/-1">😕 Nothing found. Try another search.</div>';
+  $("#more").hidden=shown.length>=L.length}
+
+function card(a){
+  const i=INSTANT.indexOf(a),key=/^no$/i.test(a.a);
+  const id=esc(a.n).replace(/'/g,"&#39;");
+  return `<div class="card"><h3><span>${esc(a.n)}</span><span class="star ${fav.has(a.n)?"on":""}" onclick="tf('${id}',this)">★</span></h3>
+  <p>${esc(a.d)}</p>
+  <div class="tags"><span class="tg cat">${esc(a.c)}</span><span class="tg ${key?"ok":"key"}">${key?"🔓 No key":"🔑 "+esc(a.a)}</span>${a.https?'<span class="tg">HTTPS</span>':""}${/^yes$/i.test(a.cors)?'<span class="tg">CORS</span>':""}</div>
+  <div class="acts">${a.live?`<button class="btn pri" onclick="tryIt(${i})">▶ Try live</button>`:""}<a class="btn" href="${esc(a.u.replace(/\{.*/,""))}" target="_blank" rel="noopener">${a.live?"Endpoint":"Docs"} ↗</a></div></div>`}
+
+function tf(n,el){fav.has(n)?fav.delete(n):fav.add(n);ls.set("rzf",[...fav]);if(U)api("/api/favs","PUT",{favs:[...fav]}).catch(()=>{});el.classList.toggle("on");if(tab==="fav")render()}
+function toast(t){const e=$("#toast");e.textContent=t;e.classList.add("s");setTimeout(()=>e.classList.remove("s"),1600)}
+function cp(t){navigator.clipboard.writeText(t).then(()=>toast("Copied ✓"),()=>toast("Copy failed"))}
+const get=(o,p)=>p.split(".").reduce((x,k)=>x==null?x:x[k],o);
+
+function tryIt(i){
+  if(SERVER&&GATE_TRY&&!U){return location.reload()}
+  const a=INSTANT[i],m=$("#m");
+  m.innerHTML=`<div style="display:flex;justify-content:space-between;align-items:center"><h2 style="margin:0">⚡ ${esc(a.n)}</h2><button class="btn" onclick="m.close()">✕</button></div>
+  <p style="color:var(--mut)">${esc(a.d)}</p>
+  ${a.p.map(([k,l,v])=>`<div class="f"><label>${esc(l)}</label><input data-k="${k}" value="${esc(v)}"></div>`).join("")}
+  <div class="acts" style="margin:12px 0"><button class="btn pri" id="run">▶ Run</button><button class="btn" id="cc">Copy cURL</button><button class="btn" id="cj">Copy JS</button><button class="btn" id="cn">Copy Node</button></div>
+  <div class="res" id="res" style="color:var(--mut)">Press Run to call the API.</div>`;
+  const url=()=>a.u.replace(/\{(\w+)\}/g,(_,k)=>encodeURIComponent((m.querySelector(`[data-k=${k}]`)||{}).value||""));
+  const hd=a.h?JSON.stringify(a.h):"";
+  $("#cc").onclick=()=>cp(`curl -s ${a.h?Object.entries(a.h).map(([k,v])=>`-H "${k}: ${v}" `).join(""):""}"${url()}"`);
+  $("#cj").onclick=()=>cp(`const res = await fetch("${url()}"${hd?`, { headers: ${hd} }`:""});\nconst data = await res.json();\nconsole.log(data);`);
+  $("#cn").onclick=()=>cp(`// Node 18+\nconst res = await fetch("${url()}"${hd?`, { headers: ${hd} }`:""});\nconsole.log(await res.json());`);
+  $("#run").onclick=async()=>{
+    const R=$("#res"),u=url();R.textContent="Loading…";
+    if(a.direct){R.innerHTML=`<img src="${esc(u)}" alt="result"><pre>${esc(u)}</pre>`;return}
+    try{const r=await fetch(u,a.h?{headers:a.h}:{}),j=await r.json(),im=a.img&&get(j,a.img);
+      R.innerHTML=(typeof im==="string"?`<img src="${esc(im)}" alt="">`:"")+`<pre>${esc(JSON.stringify(j,null,2).slice(0,6000))}</pre>`}
+    catch(e){R.innerHTML=`<div class="note">Request failed (API down, rate-limited, or blocked by CORS). <a href="${esc(u)}" target="_blank" rel="noopener">Open in new tab ↗</a></div>`}};
+  m.showModal()}
+
+$("#q").addEventListener("input",()=>render());
+$("#cat").addEventListener("change",()=>render());
+$("#more").onclick=()=>{page++;render(false)};
+document.querySelectorAll(".tab").forEach(t=>t.onclick=()=>{document.querySelectorAll(".tab").forEach(x=>x.classList.remove("on"));t.classList.add("on");tab=t.dataset.t;render()});
+for(const[id,k]of[["fk","k"],["fh","h"],["fc","c"]])$("#"+id).onclick=e=>{F[k]=!F[k];e.target.classList.toggle("on");render()};
+$("#m").addEventListener("click",e=>{if(e.target===e.currentTarget)e.currentTarget.close()});
+addEventListener("keydown",e=>{if(e.key==="/"&&document.activeElement.tagName!=="INPUT"){e.preventDefault();$("#q").focus()}});
+
+
+// ---- Categories
+const ICONS=[[/anim/i,"🐾"],[/anime/i,"🎌"],[/malware/i,"🛡️"],[/art|design/i,"🎨"],[/auth/i,"🔐"],[/block/i,"⛓️"],[/book/i,"📚"],[/business/i,"💼"],[/calend/i,"📅"],[/cloud/i,"☁️"],[/integration/i,"🔁"],[/crypto/i,"🪙"],[/currency/i,"💱"],[/validation/i,"✅"],[/dictionar/i,"📖"],[/document/i,"📄"],[/email/i,"📧"],[/entertain/i,"🎭"],[/environ/i,"🌱"],[/event/i,"🎟️"],[/financ/i,"💰"],[/food/i,"🍔"],[/game/i,"🎮"],[/geocod/i,"🌍"],[/government/i,"🏛️"],[/health/i,"🩺"],[/job/i,"🧑‍💼"],[/machine/i,"🤖"],[/music/i,"🎵"],[/news/i,"📰"],[/open data/i,"📂"],[/open source/i,"🧑‍💻"],[/patent/i,"📜"],[/personal/i,"🧠"],[/phone/i,"📱"],[/photo/i,"📷"],[/program/i,"👨‍💻"],[/science/i,"🔬"],[/security/i,"🔒"],[/shop/i,"🛒"],[/social/i,"💬"],[/sport/i,"⚽"],[/test/i,"🧪"],[/text/i,"📝"],[/track/i,"📦"],[/transport/i,"🚆"],[/url/i,"🔗"],[/vehicle/i,"🚗"],[/video/i,"🎬"],[/weather/i,"⛅"],[/develop/i,"💻"]];
+const ico=c=>(ICONS.find(([r])=>r.test(c))||[0,"📦"])[1];
+function renderCats(){
+  const q=$("#q").value.trim().toLowerCase(),M={};
+  for(const a of(ALL.length?ALL:INSTANT)){const o=M[a.c]=M[a.c]||{n:0,f:0};o.n++;if(/^no$/i.test(a.a))o.f++}
+  const L=Object.entries(M).filter(([c])=>!q||c.toLowerCase().includes(q)).sort((x,y)=>y[1].n-x[1].n);
+  $("#cnt").textContent=L.length+" categories";$("#more").hidden=true;
+  $("#grid").innerHTML=L.map(([c,o])=>`<div class="card cat" onclick="goCat(this.dataset.c)" data-c="${esc(c)}"><div class="ico">${ico(c)}</div><h3>${esc(c)}</h3><p>${o.n} APIs · ${o.f} no-key</p></div>`).join("")||'<div class="empty" style="grid-column:1/-1">No category found.</div>'}
+function goCat(c){$("#cat").value=c;$("#q").value="";tab="all";document.querySelectorAll(".tab").forEach(x=>x.classList.toggle("on",x.dataset.t==="all"));render()}
+
+// ---- Login (talks to server.js; hidden automatically if the server is not running)
+let U=null,SERVER=false;
+async function api(p,m="GET",b){const r=await fetch(p,{method:m,headers:b?{"Content-Type":"application/json"}:{},body:b?JSON.stringify(b):undefined});const j=await r.json().catch(()=>({}));if(!r.ok)throw new Error(j.error||"Error");return j}
+function setU(u){U=u;if(u){const n=fav.size;fav=new Set([...u.favs,...fav]);ls.set("rzf",[...fav]);if(fav.size!==u.favs.length)api("/api/favs","PUT",{favs:[...fav]}).catch(()=>{})}
+  const b=$("#auth");b.hidden=!SERVER;b.textContent=u?"👤 "+u.name+" · Logout":"🔐 Login / Sign up"}
+$("#auth").onclick=()=>U?api("/api/logout","POST").then(()=>location.reload()):authModal();
+function authModal(mode="login"){
+  const m=$("#m"),su=mode==="signup";
+  m.innerHTML=`<div style="display:flex;justify-content:space-between;align-items:center"><h2 style="margin:0">${su?"✨ Create account":"🔐 Welcome back"}</h2><button class="btn" onclick="m.close()">✕</button></div>
+  <p style="color:var(--mut)">${su?"Free account — unlock Try Live and sync your saved APIs.":"Login to use Try Live and sync your saved APIs."}</p>
+  <div class="f"><label>Username</label><input id="au" autocomplete="username" maxlength="20"></div>
+  <div class="f"><label>Password (6+ chars)</label><input id="ap" type="password" autocomplete="${su?"new-password":"current-password"}"></div>
+  <div class="err" id="ae"></div>
+  <div class="acts"><button class="btn pri" id="ago">${su?"Sign up":"Login"}</button><button class="btn" id="asw">${su?"I have an account":"Create account"}</button></div>`;
+  const go=async()=>{try{const j=await api(su?"/api/signup":"/api/login","POST",{username:$("#au").value,password:$("#ap").value});setU(j.user);m.close();toast("Welcome "+j.user.name+" ✓");render()}catch(e){$("#ae").textContent=e.message}};
+  $("#ago").onclick=go;$("#asw").onclick=()=>authModal(su?"login":"signup");$("#ap").onkeydown=e=>{if(e.key==="Enter")go()};
+  if(!m.open)m.showModal();$("#au").focus()}
+async function me(){try{const j=await api("/api/me");SERVER=true;setU(j.user)}catch{SERVER=false}}
+
+function count(el,to){let n=0;const st=Math.max(1,Math.round(to/40));const t=setInterval(()=>{n=Math.min(to,n+st);el.textContent=n.toLocaleString();if(n>=to)clearInterval(t)},25)}
+function stats(){const L=ALL.length?ALL:INSTANT;count($("#s1"),L.length);count($("#s2"),L.filter(a=>/^no$/i.test(a.a)).length);
+  const cats=[...new Set(L.map(a=>a.c))].sort();count($("#s3"),cats.length);
+  $("#cat").innerHTML='<option value="">All categories</option>'+cats.map(c=>`<option>${esc(c)}</option>`).join("")}
+
+(async()=>{
+  render();stats();me();
+  try{ALL=await loadCatalog()}
+  catch{ALL=[...INSTANT];$("#note").innerHTML='<div class="note">Live catalog could not load (offline or blocked). Showing the built-in live-try APIs. Host this file on your own site to load the full list.</div>'}
+  stats();render();
+})();
+</script>
+</body>
+</html>

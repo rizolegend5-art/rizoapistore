@@ -1,0 +1,43 @@
+'use strict';
+// Starts the server on a temp port and exercises signup/login/session/favs/logout.
+const { spawn } = require('child_process'), assert = require('assert'), fs = require('fs'), os = require('os'), path = require('path');
+const PORT = 3911, B = `http://127.0.0.1:${PORT}`;
+const sandbox = fs.mkdtempSync(path.join(os.tmpdir(), 'rizo-'));
+fs.cpSync(__dirname, sandbox, { recursive: true, filter: (s) => !s.includes('data') && !s.includes('node_modules') });
+const srv = spawn('node', ['server.js'], { cwd: sandbox, env: { ...process.env, PORT } });
+const wait = (ms) => new Promise((r) => setTimeout(r, ms));
+let cookie = '';
+const call = async (m, p, body, ck = cookie) => {
+  const r = await fetch(B + p, { method: m, headers: { 'Content-Type': 'application/json', ...(ck ? { Cookie: ck } : {}) }, body: body ? JSON.stringify(body) : undefined });
+  const sc = r.headers.get('set-cookie');
+  return { s: r.status, j: await r.json().catch(() => ({})), sc };
+};
+(async () => {
+  await wait(700);
+  const home = await fetch(B + '/'); assert.strictEqual(home.status, 200);
+  const hx = await home.text(); assert(hx.includes('data-page="login"'), 'logged-out visitor must get login page'); assert(!hx.includes('Every free API'), 'site must not leak before login');
+  assert.strictEqual((await call('GET', '/api/me')).j.user, null);
+  assert.strictEqual((await call('POST', '/api/signup', { username: 'a', password: '123456' })).s, 400);
+  assert.strictEqual((await call('POST', '/api/signup', { username: 'rizo', password: '123' })).s, 400);
+  const su = await call('POST', '/api/signup', { username: 'Rizo', password: 'secret123' });
+  assert.strictEqual(su.s, 200); assert.strictEqual(su.j.user.name, 'rizo'); assert(/HttpOnly/.test(su.sc));
+  cookie = su.sc.split(';')[0];
+  assert.strictEqual((await call('GET', '/api/me')).j.user.name, 'rizo');
+  const inx = await (await fetch(B + '/', { headers: { Cookie: cookie } })).text();
+  assert(inx.includes('Every free API') && !inx.includes('data-page="login"'), 'logged-in user must get the site');
+  assert.strictEqual((await call('POST', '/api/signup', { username: 'rizo', password: 'other123' })).s, 409);
+  assert.strictEqual((await call('PUT', '/api/favs', { favs: ['Dog Photos', 'Weather'] })).s, 200);
+  assert.deepStrictEqual((await call('GET', '/api/me')).j.user.favs, ['Dog Photos', 'Weather']);
+  assert.strictEqual((await call('PUT', '/api/favs', { favs: ['x'] }, '')).s, 401);
+  const forged = 'rz=rizo.' + (Date.now() + 1e9) + '.fakesig';
+  assert.strictEqual((await call('GET', '/api/me', null, forged)).j.user, null);
+  assert.strictEqual((await call('POST', '/api/logout')).s, 200);
+  const after = await (await fetch(B + '/', { headers: { Cookie: 'rz=' } })).text();
+  assert(after.includes('data-page="login"'), 'after logout the login page returns');
+  assert.strictEqual((await call('POST', '/api/login', { username: 'rizo', password: 'wrongpass' }, '')).s, 401);
+  const li = await call('POST', '/api/login', { username: 'rizo', password: 'secret123' }, '');
+  assert.strictEqual(li.s, 200); assert.deepStrictEqual(li.j.user.favs, ['Dog Photos', 'Weather']);
+  const stored = fs.readFileSync(path.join(sandbox, 'data', 'users.json'), 'utf8');
+  assert(!stored.includes('secret123'), 'password must not be stored in plain text');
+  console.log('All auth tests passed.');
+})().catch((e) => { console.error('TEST FAILED:', e.message); process.exitCode = 1; }).finally(() => { srv.kill(); fs.rmSync(sandbox, { recursive: true, force: true }); });
