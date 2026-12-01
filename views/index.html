@@ -58,12 +58,16 @@ footer{text-align:center;color:var(--mut);font-size:13px;padding:30px 18px}
 <meta property="og:title" content="RIZO API STORE — Free APIs for everyone">
 <meta property="og:description" content="Every free API from public-apis, organised by category, with 30 you can try live.">
 <style id="modern">
-body{background:var(--bg) linear-gradient(#ffffff07 1px,transparent 1px) 0 0/46px 46px,var(--bg) linear-gradient(90deg,#ffffff07 1px,transparent 1px) 0 0/46px 46px;font-family:Inter,ui-sans-serif,system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;-webkit-font-smoothing:antialiased}
+body.pre>*:not(#gate){visibility:hidden}
+#gate{position:fixed;inset:0;z-index:60;display:grid;place-items:center;padding:20px;background-color:#070b14;background-image:radial-gradient(600px 400px at 15% 0,#22d3ee22,transparent),radial-gradient(700px 500px at 90% 10%,#a855f72a,transparent)}
+.gbox{width:min(420px,100%);background:linear-gradient(180deg,#131c32f2,#0c1322f2);border:1px solid #ffffff14;border-radius:24px;padding:30px;box-shadow:0 20px 70px #a855f726;animation:up .5s both}
+[hidden]{display:none!important}
+body{background-color:#070b14;background-image:linear-gradient(#ffffff07 1px,transparent 1px),linear-gradient(90deg,#ffffff07 1px,transparent 1px);background-size:46px 46px;font-family:Inter,ui-sans-serif,system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;-webkit-font-smoothing:antialiased}
 header{background:#070b14b3;backdrop-filter:blur(18px) saturate(1.4);border-bottom:1px solid #ffffff14}
 .logo{font-size:20px;letter-spacing:.3px}
 .btn{background:#ffffff0d;border:1px solid #ffffff1f;backdrop-filter:blur(8px);transition:transform .15s,border-color .2s,box-shadow .2s}
 .btn:hover{transform:translateY(-1px);border-color:var(--a);box-shadow:0 6px 20px #22d3ee22}
-.pri{box-shadow:0 8px 24px #a855f755}.pri:hover{filter:brightness(1.1);box-shadow:0 10px 30px #a855f777}
+.btn.pri{background:linear-gradient(90deg,var(--a),var(--b));border:0;color:#04101a;font-weight:700}.pri{box-shadow:0 8px 24px #a855f755}.pri:hover{filter:brightness(1.1);box-shadow:0 10px 30px #a855f777}
 .cwa{background:#25d366;color:#04140a;border:0;font-weight:700}.ctg{background:#2aabee;color:#04141f;border:0;font-weight:700}
 .pill{display:inline-block;padding:6px 14px;border-radius:99px;font-size:13px;margin-bottom:16px;background:#22d3ee14;border:1px solid #22d3ee44;color:var(--a)}
 .hero{padding-top:64px}.hero h1{font-size:clamp(34px,7vw,66px);letter-spacing:-1.5px}
@@ -90,7 +94,7 @@ footer{border-top:1px solid #ffffff12;margin-top:20px;padding:34px 18px 90px}
 @media(prefers-reduced-motion:reduce){*,*:before{animation:none!important;transition:none!important}}
 </style>
 </head>
-<body>
+<body class="pre">
 <header>
   <span class="logo">⚡ RIZO API STORE</span><span class="sp"></span>
   <button class="btn pri" id="auth" hidden>🔐 Login</button><a class="btn cwa" data-k="whatsapp" hidden>📢 WhatsApp Channel</a><a class="btn ctg" data-k="telegram" hidden>✈️ @rizohacker33</a><a class="btn" data-k="github" hidden>🐙 GitHub</a>
@@ -130,7 +134,7 @@ footer{border-top:1px solid #ffffff12;margin-top:20px;padding:34px 18px 90px}
 </div>
 
 <div class="fab"><a class="cwa" data-k="whatsapp" title="WhatsApp Channel" hidden>📢</a><a class="ctg" data-k="telegram" title="Telegram @rizohacker33" hidden>✈️</a></div>
-<footer><div class="fc"><a class="btn cwa" data-k="whatsapp" hidden>📢 WhatsApp Channel</a><a class="btn ctg" data-k="telegram" hidden>✈️ @rizohacker33</a></div>Built by <b>RIZO X NB TECH</b> · Data from <a href="https://github.com/public-apis/public-apis" target="_blank" rel="noopener">public-apis</a> (MIT). Check each API's own terms before heavy use.</footer>
+<footer><div class="fc"><a class="btn cwa" data-k="whatsapp" hidden>📢 WhatsApp Channel</a><a class="btn ctg" data-k="telegram" hidden>✈️ @rizohacker33</a></div>Built by <b>RIZO X NB TECH</b> · v3.2 · Data from <a href="https://github.com/public-apis/public-apis" target="_blank" rel="noopener">public-apis</a> (MIT). Check each API's own terms before heavy use.</footer>
 
 <dialog id="m"></dialog>
 <div id="toast"></div>
@@ -235,7 +239,7 @@ function tryIt(i){
   $("#run").onclick=async()=>{
     const R=$("#res"),u=url();R.textContent="Loading…";
     if(a.direct){R.innerHTML=`<img src="${esc(u)}" alt="result"><pre>${esc(u)}</pre>`;return}
-    try{const r=await fetch(u,a.h?{headers:a.h}:{}),j=await r.json(),im=a.img&&get(j,a.img);
+    try{const j=await call(u,a),im=a.img&&get(j,a.img);
       R.innerHTML=(typeof im==="string"?`<img src="${esc(im)}" alt="">`:"")+`<pre>${esc(JSON.stringify(j,null,2).slice(0,6000))}</pre>`}
     catch(e){R.innerHTML=`<div class="note">Request failed (API down, rate-limited, or blocked by CORS). <a href="${esc(u)}" target="_blank" rel="noopener">Open in new tab ↗</a></div>`}};
   m.showModal()}
@@ -277,7 +281,30 @@ function authModal(mode="login"){
   const go=async()=>{try{const j=await api(su?"/api/signup":"/api/login","POST",{username:$("#au").value,password:$("#ap").value});setU(j.user);m.close();toast("Welcome "+j.user.name+" ✓");render()}catch(e){$("#ae").textContent=e.message}};
   $("#ago").onclick=go;$("#asw").onclick=()=>authModal(su?"login":"signup");$("#ap").onkeydown=e=>{if(e.key==="Enter")go()};
   if(!m.open)m.showModal();$("#au").focus()}
-async function me(){try{const j=await api("/api/me");SERVER=true;setU(j.user)}catch{SERVER=false}}
+async function me(){try{const j=await api("/api/me");if(!("user" in j))throw 0;SERVER=true;setU(j.user)}catch{SERVER=false}}
+
+// ---- Static-hosting login gate (used when server.js / Vercel API is NOT available). Browser-only accounts.
+async function hp(pw,salt){try{const k=await crypto.subtle.importKey("raw",new TextEncoder().encode(pw),"PBKDF2",false,["deriveBits"]);const b=await crypto.subtle.deriveBits({name:"PBKDF2",salt:new TextEncoder().encode(salt),iterations:100000,hash:"SHA-256"},k,256);return[...new Uint8Array(b)].map(x=>x.toString(16).padStart(2,"0")).join("")}catch{let h=5381;for(const c of salt+pw)h=(h*33+c.charCodeAt(0))>>>0;return"w"+h}}
+function showLocal(n){U={name:n,favs:[]};const b=$("#auth");b.hidden=false;b.textContent="👤 "+n+" · Logout";b.onclick=()=>{localStorage.removeItem("rzs");location.reload()}}
+function localGate(){
+  const g=document.createElement("div");g.id="gate";let su=false;
+  g.innerHTML=`<div class="gbox"><div class="logo" style="text-align:center;font-size:26px">⚡ RIZO API STORE</div><p style="text-align:center;color:var(--mut)">Login karo aur saari free APIs use karo</p><div class="tabs" style="display:flex"><div class="tab on" id="g1" style="flex:1;text-align:center">Login</div><div class="tab" id="g2" style="flex:1;text-align:center">Sign up</div></div><div class="f"><label>Username</label><input id="gu" maxlength="20" autocomplete="username"></div><div class="f"><label>Password (6+ characters)</label><input id="gp" type="password"></div><div class="err" id="ge"></div><button class="btn pri" id="gg" style="width:100%;justify-content:center;padding:13px">Login</button><div class="fc" style="margin:16px 0 0"><a class="btn cwa" data-k="whatsapp" hidden>📢 WhatsApp Channel</a><a class="btn ctg" data-k="telegram" hidden>✈️ @rizohacker33</a></div></div>`;
+  document.body.appendChild(g);
+  g.querySelectorAll("[data-k]").forEach(a=>{const u=CFG[a.dataset.k];if(u){a.href=u;a.target="_blank";a.rel="noopener";a.hidden=false}});
+  const T=s=>{su=s;$("#g1").classList.toggle("on",!s);$("#g2").classList.toggle("on",s);$("#gg").textContent=s?"Create account":"Login";$("#ge").textContent=""};
+  $("#g1").onclick=()=>T(false);$("#g2").onclick=()=>T(true);
+  const go=async()=>{const n=$("#gu").value.trim().toLowerCase(),p=$("#gp").value,E=t=>{$("#ge").textContent=t};
+    if(!/^[a-z0-9_]{3,20}$/.test(n))return E("Username: 3-20 letters, numbers or _");if(p.length<6)return E("Password must be 6+ characters");
+    const us=ls.get("rzu",{});
+    if(su){if(us[n])return E("Username already taken");const s=Math.random().toString(36).slice(2);us[n]={s,h:await hp(p,s)};ls.set("rzu",us)}
+    else if(!us[n]||us[n].h!==await hp(p,us[n].s))return E("Wrong username or password");
+    localStorage.setItem("rzs",n);g.remove();document.body.classList.remove("pre");showLocal(n)};
+  $("#gg").onclick=go;$("#gp").onkeydown=e=>{if(e.key==="Enter")go()};$("#gu").focus()}
+function boot(){
+  if(SERVER){document.body.classList.remove("pre");if(!U)location.reload();return}
+  const s=localStorage.getItem("rzs");if(s){showLocal(s);document.body.classList.remove("pre")}else localGate()}
+// API call: direct from browser first; if blocked (CORS) and the server is present, go through its safe allow-listed proxy
+async function call(u,a){try{const r=await fetch(u,a.h?{headers:a.h}:{});return await r.json()}catch(e){if(!SERVER)throw e;const r=await fetch("/api/try?u="+encodeURIComponent(u));if(!r.ok)throw new Error("proxy "+r.status);return await r.json()}}
 
 function count(el,to){let n=0;const st=Math.max(1,Math.round(to/40));const t=setInterval(()=>{n=Math.min(to,n+st);el.textContent=n.toLocaleString();if(n>=to)clearInterval(t)},25)}
 function stats(){const L=ALL.length?ALL:INSTANT;count($("#s1"),L.length);count($("#s2"),L.filter(a=>/^no$/i.test(a.a)).length);
@@ -285,7 +312,7 @@ function stats(){const L=ALL.length?ALL:INSTANT;count($("#s1"),L.length);count($
   $("#cat").innerHTML='<option value="">All categories</option>'+cats.map(c=>`<option>${esc(c)}</option>`).join("")}
 
 (async()=>{
-  render();stats();me();
+  render();stats();me().then(boot);
   try{ALL=await loadCatalog()}
   catch{ALL=[...INSTANT];$("#note").innerHTML='<div class="note">Live catalog could not load (offline or blocked). Showing the built-in live-try APIs. Host this file on your own site to load the full list.</div>'}
   stats();render();

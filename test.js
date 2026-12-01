@@ -67,6 +67,10 @@ async function suite(B, label, checkFile) {
   assert.strictEqual((await call('PUT', '/api/favs', { favs: ['Dog Photos', 'Weather'] })).s, 200);
   assert.deepStrictEqual((await call('GET', '/api/me')).j.user.favs, ['Dog Photos', 'Weather']);
   assert.strictEqual((await call('PUT', '/api/favs', { favs: ['x'] }, '')).s, 401);
+  assert.strictEqual((await call('GET', '/api/try?u=' + encodeURIComponent('https://dog.ceo/api/breeds/image/random'), null, '')).s, 401);
+  assert.strictEqual((await call('GET', '/api/try?u=' + encodeURIComponent('https://evil.example.com/x'))).s, 400);
+  assert.strictEqual((await call('GET', '/api/try?u=' + encodeURIComponent('http://dog.ceo/api'))).s, 400);
+  assert.strictEqual((await call('GET', '/api/try?u=' + encodeURIComponent('https://169.254.169.254/latest'))).s, 400);
   assert.strictEqual((await call('GET', '/api/me', null, 'rz=rizo.' + (Date.now() + 1e9) + '.fakesig')).j.user, null);
   assert.strictEqual((await call('POST', '/api/logout')).s, 200);
   assert((await page('rz=')).includes('data-page="login"'));
