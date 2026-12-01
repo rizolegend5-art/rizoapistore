@@ -1,0 +1,2 @@
+{ "name": "rizo-api-store", "version": "3.0.0", "private": true, "main": "start.js",
+  "engines": { "node": ">=18" }, "scripts": { "start": "node start.js", "test": "node test.js" }, "license": "MIT" }
