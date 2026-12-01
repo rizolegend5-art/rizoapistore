@@ -1,0 +1,9 @@
+{
+  "framework": null,
+  "functions": { "api/*.js": { "includeFiles": "views/**" } },
+  "rewrites": [
+    { "source": "/", "destination": "/api/index" },
+    { "source": "/index.html", "destination": "/api/index" },
+    { "source": "/health", "destination": "/api/health" }
+  ]
+}
